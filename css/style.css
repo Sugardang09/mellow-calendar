@@ -3,3 +3,6 @@
 
 /* 開催日・期間選択カレンダー */
 .visit-day.in-range{background:#e9d7f6;border-color:#d8b9ec;color:#6b4a86;font-weight:650}.visit-day.picked{background:#aa83cc;color:white;box-shadow:0 3px 9px #9e80bd55}.range-summary{margin-top:16px;padding:12px;border-radius:14px;background:#f5ecfa;text-align:center;color:#805a9e;font-weight:650;font-size:14px;min-height:43px;box-sizing:border-box}
+
+/* 時刻の入力はドラムロールに統一 */
+.departure-button{flex:1;text-align:left;background:#f2e8fa;color:#73539b;border:1px solid #e3d4ef;padding:12px;border-radius:13px;font-weight:650}.timerow{align-items:center}.timerow>.departure-button{min-width:0}
