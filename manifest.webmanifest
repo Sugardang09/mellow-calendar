@@ -1,0 +1,16 @@
+{
+  "name": "mellow calendar",
+  "short_name": "mellow",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff8fc",
+  "theme_color": "#aa8ec9",
+  "icons": [
+    {
+      "src": "./assets/icon.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
