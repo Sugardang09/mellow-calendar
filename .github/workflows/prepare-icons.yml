@@ -19,8 +19,8 @@ jobs:
       - name: Generate Android icons
         run: |
           python - <<'PY'
-          from PIL import Image
-          from pathlib import Path
+          from PIL import Image, ImageFile
+          ImageFile.LOAD_TRUNCATED_IMAGES = True
           source=Image.open('assets/icon.png').convert('RGBA')
           for size in (192,512):
               source.resize((size,size),Image.Resampling.LANCZOS).save(f'assets/icon-{size}.png')
