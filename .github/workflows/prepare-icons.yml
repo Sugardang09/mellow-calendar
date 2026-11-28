@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/prepare-icons.yml'
       - 'assets/icon.png'
+      - 'assets/dog-icon-source.b64'
 permissions:
   contents: write
 jobs:
@@ -19,23 +20,27 @@ jobs:
       - name: Generate Android icons
         run: |
           python - <<'PY'
-          from PIL import Image, ImageFile
-          ImageFile.LOAD_TRUNCATED_IMAGES = True
-          source=Image.open('assets/icon.png').convert('RGBA')
+          from PIL import Image, ImageOps
+          from io import BytesIO
+          import base64
+          raw=base64.b64decode(open('assets/dog-icon-source.b64').read().strip(),validate=True)
+          source=Image.open(BytesIO(raw)).convert('RGB')
+          source.load()
+          # Fill the full icon canvas so Android doesn't show a white lower half.
+          source=ImageOps.fit(source,(512,512),method=Image.Resampling.LANCZOS,centering=(0.5,0.5))
           for size in (192,512):
               source.resize((size,size),Image.Resampling.LANCZOS).save(f'assets/icon-{size}.png')
-          # Maskable icon: keep the illustration inside the Android safe zone.
-          from PIL import ImageDraw
-          canvas=Image.new('RGBA',(512,512),'#fff8fc')
-          fitted=source.resize((360,360),Image.Resampling.LANCZOS)
-          canvas.alpha_composite(fitted,(76,76))
-          canvas.save('assets/icon-maskable-512.png')
+          source.save('assets/icon.png')
+          # Maskable icons must keep key artwork inside the central safe area.
+          maskable=Image.new('RGB',(512,512),'#e9d2f4')
+          maskable.paste(source.resize((410,410),Image.Resampling.LANCZOS),(51,51))
+          maskable.save('assets/icon-maskable-512.png')
           PY
       - name: Commit icons
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/icon-192.png assets/icon-512.png assets/icon-maskable-512.png
+          git add assets/icon.png assets/icon-192.png assets/icon-512.png assets/icon-maskable-512.png
           if ! git diff --cached --quiet; then
             git commit -m "Generate Android home screen icons"
             for attempt in 1 2 3 4 5; do
